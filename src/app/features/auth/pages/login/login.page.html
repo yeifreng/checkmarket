@@ -1,0 +1,14 @@
+<app-auth-form
+  titulo="Checkmarket"
+  subtitulo="Tu mercado, sin enredos."
+  textoBoton="Enviar Código"
+  tipoInput="email"
+  placeholder="tu@correo.com"
+  [isLoading]="isLoading()"
+  (formSubmit)="onFormSubmit($event)">
+</app-auth-form>
+
+<!-- Botón de tema flotante -->
+<div class="absolute top-4 right-4 z-50">
+  <app-theme-toggle></app-theme-toggle>
+</div>

@@ -1,0 +1,7 @@
+{
+  "name": "checkmarket",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

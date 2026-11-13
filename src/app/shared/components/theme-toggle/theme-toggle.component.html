@@ -1,0 +1,12 @@
+<ion-button
+  fill="clear"
+  shape="circle"
+  (click)="toggle()"
+  class="w-10 h-10 m-0 text-slate-800 dark:text-yellow-400">
+
+  @if (themeService.isDarkMode()) {
+    <ion-icon slot="icon-only" name="sunny-outline" class="text-2xl"></ion-icon>
+  } @else {
+    <ion-icon slot="icon-only" name="moon-outline" class="text-2xl"></ion-icon>
+  }
+</ion-button>

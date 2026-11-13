@@ -1,0 +1,47 @@
+<ion-content [fullscreen]="true" scrollY="false" class="bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+  <div class="flex flex-col justify-center min-h-screen max-w-md mx-auto px-6">
+
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-2 tracking-tight">{{ titulo() }}</h1>
+      <p class="text-slate-500 dark:text-slate-400 text-lg">{{ subtitulo() }}</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+
+      <div class="bg-slate-100 dark:bg-slate-700 rounded-2xl mb-2 p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-transparent">
+          <ion-input
+            [type]="tipoInput()"
+            [attr.maxlength]="maxLength() ?? null"
+            formControlName="valor"
+            [placeholder]="placeholder()"
+            class="text-slate-800 dark:text-slate-100 font-medium"
+            [class.otp-style]="textCenter()">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      @if (form.get('valor')?.invalid && form.get('valor')?.touched) {
+        @if (form.get('valor')?.hasError('required')) {
+          <p class="text-red-500 text-sm mb-4 ml-2">Este campo es obligatorio.</p>
+        }
+        @if (form.get('valor')?.hasError('email')) {
+          <p class="text-red-500 text-sm mb-4 ml-2">Por favor, ingresa un correo válido.</p>
+        }
+        @if (form.get('valor')?.hasError('minlength')) {
+          <p class="text-red-500 text-sm mb-4 ml-2">El código debe tener {{ maxLength() }} dígitos.</p>
+        }
+      }
+
+      <ion-button type="submit" expand="block" class="text-base font-bold h-14 mt-4" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          {{ textoBoton() }}
+        }
+      </ion-button>
+    </form>
+
+  </div>
+</ion-content>
+
