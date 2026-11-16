@@ -5,9 +5,10 @@ import { MarketInterface } from '../interfaces/market.interface';
 @Service()
 export class MarketRepository {
 
-  private supabase = inject(Supabase);
+ private supabase = inject(Supabase);
 
-  async obtenerMercados() {
+  // Obtener todas las tiendas del usuario
+  async obtenerTiendas() {
     const { data, error } = await this.supabase.client
       .from('markets')
       .select('*')
@@ -16,33 +17,38 @@ export class MarketRepository {
     return { data: data as MarketInterface[] | null, error };
   }
 
-  async crearMercado(storeName: string) {
-    // 1. Obtenemos el usuario actual aquí mismo
+  // Crear una nueva tienda
+  async crearTienda(storeName: string) {
     const { data: { user } } = await this.supabase.client.auth.getUser();
     if (!user) return { data: null, error: { message: 'No hay sesión activa' } };
 
-    // 2. Hacemos la inserción
     const { data, error } = await this.supabase.client
       .from('markets')
-      .insert([{ store_name: storeName, user_id: user.id, status: 'pending' }])
+      .insert([{ store_name: storeName, user_id: user.id }]) // Ya no enviamos status aquí
       .select()
       .single();
 
     return { data, error };
   }
 
-  async actualizarEstadoMercado(marketId: string, nuevoEstado: 'pending' | 'completed') {
+  // Actualizar el nombre de la tienda
+  async actualizarNombreTienda(tiendaId: string, nuevoNombre: string) {
     const { data, error } = await this.supabase.client
       .from('markets')
-      .update({
-        status: nuevoEstado,
-        completed_at: nuevoEstado === 'completed' ? new Date().toISOString() : null
-      })
-      .eq('id', marketId)
+      .update({ store_name: nuevoNombre })
+      .eq('id', tiendaId)
       .select()
       .single();
-
     return { data, error };
+  }
+
+  // Eliminar una tienda
+  async eliminarTienda(tiendaId: string) {
+    const { error } = await this.supabase.client
+      .from('markets')
+      .delete()
+      .eq('id', tiendaId);
+    return { error };
   }
 
 }

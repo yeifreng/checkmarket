@@ -49,3 +49,15 @@
     font-weight: 500;
   }
 }
+
+/* Ocultar la barra de scroll pero mantener el scroll funcional */
+ion-content::part(scroll) {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+    width: 0 !important;
+    height: 0 !important;
+  }
+}

@@ -6,74 +6,81 @@ import { MarketInterface } from '../interfaces/market.interface';
 @Service()
 export class MarketService {
 
-  private marketRepository = inject(MarketRepository);
+ private marketRepository = inject(MarketRepository);
   private notificationService = inject(NotificationService);
 
-  public mercados = signal<MarketInterface[]>([]);
+  public tiendas = signal<MarketInterface[]>([]);
   public isLoading = signal<boolean>(false);
 
-  async cargarMercados() {
+  // Cargar tiendas
+  async cargarTiendas() {
     this.isLoading.set(true);
     try {
-      const { data, error } = await this.marketRepository.obtenerMercados();
-
+      const { data, error } = await this.marketRepository.obtenerTiendas();
       if (error) {
-        console.error('Error al cargar mercados:', error.message);
-        await this.notificationService.mostrarError('No pudimos cargar tus mercados.');
+        await this.notificationService.mostrarError('No pudimos cargar tus tiendas.');
         return;
       }
-
-      this.mercados.set(data || []);
+      this.tiendas.set(data || []);
     } catch (e) {
-      console.error('Error inesperado:', e);
-      await this.notificationService.mostrarError('Ocurrió un error inesperado al cargar.');
+      await this.notificationService.mostrarError('Error inesperado al cargar.');
     } finally {
       this.isLoading.set(false);
     }
   }
 
-  async crearMercado(storeName: string): Promise<boolean> {
+  // Crear tienda
+  async crearTienda(storeName: string): Promise<boolean> {
     this.isLoading.set(true);
     try {
-      // Ya no le pasamos el userId, el repositorio se encarga
-      const { error } = await this.marketRepository.crearMercado(storeName);
-
+      const { error } = await this.marketRepository.crearTienda(storeName);
       if (error) {
-        console.error('Error al crear mercado:', error.message);
-        await this.notificationService.mostrarError('No pudimos crear el mercado. Intenta de nuevo.');
+        await this.notificationService.mostrarError('No pudimos guardar la tienda.');
         return false;
       }
-
-      await this.notificationService.mostrarExito('¡Mercado creado con éxito!');
-      await this.cargarMercados();
+      await this.notificationService.mostrarExito('¡Tienda guardada con éxito!');
+      await this.cargarTiendas();
       return true;
-
     } catch (e) {
-      console.error('Error inesperado:', e);
-      await this.notificationService.mostrarError('Ocurrió un error inesperado al crear.');
+      await this.notificationService.mostrarError('Error inesperado al crear.');
       return false;
     } finally {
       this.isLoading.set(false);
     }
   }
 
-  async finalizarMercado(marketId: string): Promise<boolean> {
+  // Editar tienda
+  async editarTienda(tiendaId: string, nuevoNombre: string): Promise<boolean> {
     this.isLoading.set(true);
     try {
-      const { error } = await this.marketRepository.actualizarEstadoMercado(marketId, 'completed');
-
+      const { error } = await this.marketRepository.actualizarNombreTienda(tiendaId, nuevoNombre);
       if (error) {
-        console.error('Error al finalizar mercado:', error.message);
-        await this.notificationService.mostrarError('No pudimos finalizar el mercado.');
+        await this.notificationService.mostrarError('No pudimos actualizar el nombre.');
         return false;
       }
-
-      await this.notificationService.mostrarExito('¡Mercado finalizado!');
-      await this.cargarMercados();
+      await this.notificationService.mostrarExito('Nombre actualizado.');
+      await this.cargarTiendas();
       return true;
-
     } catch (e) {
-      console.error('Error inesperado:', e);
+      return false;
+    } finally {
+      this.isLoading.set(false);
+    }
+  }
+
+  // Eliminar tienda
+  async eliminarTienda(tiendaId: string): Promise<boolean> {
+    this.isLoading.set(true);
+    try {
+      const { error } = await this.marketRepository.eliminarTienda(tiendaId);
+      if (error) {
+        await this.notificationService.mostrarError('No pudimos eliminar la tienda.');
+        return false;
+      }
+      await this.notificationService.mostrarExito('Tienda eliminada.');
+      await this.cargarTiendas();
+      return true;
+    } catch (e) {
       return false;
     } finally {
       this.isLoading.set(false);

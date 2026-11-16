@@ -1,13 +1,35 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { MarketInterface } from '../../interfaces/market.interface';
+import { addIcons } from 'ionicons';
+import { cartOutline, checkmarkCircleOutline, timeOutline } from 'ionicons/icons';
+import { IonIcon, IonButton } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-list-market',
   templateUrl: './list-market.component.html',
   styleUrls: ['./list-market.component.scss'],
-  imports: [],
+  imports: [IonIcon, IonButton, CommonModule],
 })
-export class ListMarketComponent implements OnInit {
-  constructor() {}
+export class ListMarketComponent {
 
-  ngOnInit() {}
+ // Recibimos la lista de mercados
+  mercados = input<MarketInterface[]>([]);
+
+  // Emitimos eventos al padre
+  finalizar = output<string>();
+  verProductos = output<string>();
+
+  constructor() {
+    addIcons({ checkmarkCircleOutline, timeOutline, cartOutline });
+  }
+
+  onFinalizar(id: string) {
+    this.finalizar.emit(id);
+  }
+
+  onVerProductos(id: string) {
+    this.verProductos.emit(id);
+  }
+
 }

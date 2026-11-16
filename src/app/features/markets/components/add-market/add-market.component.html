@@ -1,1 +1,43 @@
-<p>add-market works!</p>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+  <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">
+    {{ tiendaAEditar() ? 'Editar Tienda' : 'Nueva Tienda' }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+        Nombre de la tienda
+      </label>
+      <div class="bg-slate-100 dark:bg-slate-700 rounded-xl p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-transparent">
+          <ion-input
+            type="text"
+            formControlName="storeName"
+            placeholder="Ej: Éxito, D1, Ferretería..."
+            class="text-slate-800 dark:text-slate-100 font-medium">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      @if (form.get('storeName')?.invalid && form.get('storeName')?.touched) {
+        <p class="text-red-500 text-sm mt-2 ml-2">Por favor, ingresa un nombre válido (mínimo 2 letras).</p>
+      }
+    </div>
+
+    <div class="flex gap-3 mt-8">
+      <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="onCancelar()">
+        Cancelar
+      </ion-button>
+
+      <ion-button type="submit" expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="isLoading">
+        @if (isLoading) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          {{ tiendaAEditar() ? 'Guardar Cambios' : 'Crear Tienda' }}
+        }
+      </ion-button>
+    </div>
+
+  </form>
+</div>
