@@ -87,4 +87,10 @@ export class MarketService {
     }
   }
 
+
+  async verificarListaActiva(tiendaId: string): Promise<boolean> {
+    const { data } = await this.marketRepository.verificarListaActiva(tiendaId);
+    return !!data; // Devuelve true si hay una lista activa, false si no
+  }
+
 }

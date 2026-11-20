@@ -51,4 +51,16 @@ export class MarketRepository {
     return { error };
   }
 
+
+  async verificarListaActiva(marketId: string) {
+    const { data, error } = await this.supabase.client
+      .from('shopping_lists')
+      .select('id')
+      .eq('market_id', marketId)
+      .eq('status', 'active')
+      .maybeSingle();
+
+    return { data, error };
+  }
+
 }

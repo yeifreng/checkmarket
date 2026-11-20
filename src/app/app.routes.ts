@@ -19,5 +19,15 @@ export const routes: Routes = [
     path: 'markets',
     canActivate: [authGuard], // Protegemos la ruta
     loadComponent: () => import('./features/markets/pages/market/market.page'),
-  }
+  },
+  {
+    path: 'shopping-list',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/shopping/pages/shopping-list/shopping-list.page'),
+  },
+  {
+    path: 'products/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/products/pages/product/product.page'),
+  },
 ];

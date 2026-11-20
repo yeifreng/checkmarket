@@ -1,0 +1,150 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="bg-white dark:bg-slate-900 transition-colors duration-300">
+    <ion-title class="text-slate-800 dark:text-slate-100 font-bold text-xl ps-4">Mis Compras</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirModalCrear()" class="text-blue-600 dark:text-blue-400">
+        <ion-icon slot="icon-only" name="add-outline" class="text-2xl"></ion-icon>
+      </ion-button>
+      <app-theme-toggle></app-theme-toggle>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+  <div class="p-4 max-w-2xl mx-auto">
+
+    @if (isLoading()) {
+      <div class="flex justify-center items-center h-64">
+        <ion-spinner name="crescent" class="text-blue-600"></ion-spinner>
+      </div>
+    } @else {
+      <!-- Componente hijo que muestra las listas -->
+      <app-list
+        [listas]="listas()"
+        (verDetalle)="onVerDetalle($event)"
+        (finalizarLista)="onSolicitarEliminarLista($event)"
+        (cambiarTienda)="onSolicitarCambiarTienda($event)"
+        >
+      </app-list>
+    }
+
+  </div>
+</ion-content>
+
+<!-- Modal para crear una nueva lista -->
+<ion-modal [isOpen]="isModalOpen()" (didDismiss)="cerrarModalCrear()">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Nueva Compra</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Selecciona el supermercado donde vas a comprar.</p>
+
+        <!-- Lista de tiendas personalizada -->
+        <div class="flex flex-col gap-3 max-h-60 overflow-y-auto pr-1">
+          @for (tienda of tiendas(); track tienda.id) {
+            <button
+              type="button"
+              (click)="tiendaSeleccionada.set(tienda.id)"
+              class="flex items-center justify-between w-full p-4 rounded-xl border transition-all duration-200"
+              [class]="tiendaSeleccionada() === tienda.id
+                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-400'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'">
+
+              <span class="font-medium text-slate-800 dark:text-slate-100">{{ tienda.store_name }}</span>
+
+              @if (tiendaSeleccionada() === tienda.id) {
+                <div class="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              }
+            </button>
+          } @empty {
+            <p class="text-center text-slate-500 text-sm py-4">No tienes tiendas guardadas.</p>
+          }
+        </div>
+
+        <div class="flex gap-3 mt-8">
+          <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="cerrarModalCrear()">
+            Cancelar
+          </ion-button>
+
+          <ion-button expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="!tiendaSeleccionada()" (click)="onCrearLista()">
+            Crear
+          </ion-button>
+        </div>
+
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>
+
+
+<!-- Modal de Confirmación para Eliminar Lista -->
+<ion-modal [isOpen]="isDeleteModalOpen()" (didDismiss)="isDeleteModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+      <app-confirm-modal
+        titulo="Eliminar Lista"
+        [mensaje]="mensajeEliminacion()"
+        textoConfirmar="Eliminar"
+        textoCancelar="Cancelar"
+        tipo="danger"
+        (confirmar)="ejecutarEliminacionLista()"
+        (cancelar)="isDeleteModalOpen.set(false)">
+      </app-confirm-modal>
+    </div>
+  </ng-template>
+</ion-modal>
+
+
+
+<!-- Modal para Cambiar Tienda -->
+<ion-modal [isOpen]="isCambiarTiendaModalOpen()" (didDismiss)="isCambiarTiendaModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700">
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Cambiar Tienda</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Selecciona la nueva tienda a la que deseas mover todos los productos de esta lista.</p>
+
+        <div class="flex flex-col gap-3 max-h-60 overflow-y-auto pr-1">
+          @for (tienda of tiendas(); track tienda.id) {
+            <button
+              type="button"
+              (click)="nuevaTiendaSeleccionada.set(tienda.id)"
+              class="flex items-center justify-between w-full p-4 rounded-xl border transition-all duration-200"
+              [class]="nuevaTiendaSeleccionada() === tienda.id
+                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-400'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'">
+
+              <span class="font-medium text-slate-800 dark:text-slate-100">{{ tienda.store_name }}</span>
+
+              @if (nuevaTiendaSeleccionada() === tienda.id) {
+                <div class="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              }
+            </button>
+          }
+        </div>
+
+        <div class="flex gap-3 mt-8">
+          <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="isCambiarTiendaModalOpen.set(false)">
+            Cancelar
+          </ion-button>
+
+          <ion-button expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="!nuevaTiendaSeleccionada()" (click)="ejecutarCambioTienda()">
+            Cambiar
+          </ion-button>
+        </div>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>

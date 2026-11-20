@@ -26,13 +26,12 @@
               {{ tienda.store_name }}
             </h3>
 
-            <!-- Botones de acción (Editar y Eliminar) -->
             <div class="flex gap-2">
               <ion-button fill="clear" size="small" (click)="abrirModalEditar(tienda)" class="text-blue-600 dark:text-blue-400 m-0">
                 <ion-icon slot="icon-only" name="create-outline" class="text-2xl"></ion-icon>
               </ion-button>
 
-              <ion-button fill="clear" size="small" (click)="confirmarEliminar(tienda)" class="text-red-500 m-0">
+              <ion-button fill="clear" size="small" (click)="onSolicitarEliminar(tienda)" class="text-red-500 m-0">
                 <ion-icon slot="icon-only" name="trash-outline" class="text-2xl"></ion-icon>
               </ion-button>
             </div>
@@ -59,6 +58,23 @@
         (guardar)="onGuardarTienda($event)"
         (cancelar)="cerrarModalCrear()">
       </app-add-market>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal de Confirmación para Eliminar Tienda -->
+<ion-modal [isOpen]="isDeleteModalOpen()" (didDismiss)="isDeleteModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+      <app-confirm-modal
+        [titulo]="tituloModalEliminar()"
+        [mensaje]="mensajeEliminacion()"
+        textoConfirmar="Eliminar"
+        textoCancelar="Cancelar"
+        tipo="danger"
+        (confirmar)="ejecutarEliminacion()"
+        (cancelar)="isDeleteModalOpen.set(false)">
+      </app-confirm-modal>
     </div>
   </ng-template>
 </ion-modal>

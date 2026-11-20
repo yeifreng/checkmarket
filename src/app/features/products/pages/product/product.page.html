@@ -1,0 +1,143 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="bg-white dark:bg-slate-900 transition-colors duration-300">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/compras" text="" class="text-slate-800 dark:text-slate-100"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="text-slate-800 dark:text-slate-100 font-bold text-lg">
+      {{ nombreTienda() || 'Lista de Compras' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirModalAgregar()" class="text-blue-600 dark:text-blue-400">
+        <ion-icon slot="icon-only" name="add-outline" class="text-2xl"></ion-icon>
+      </ion-button>
+      <app-theme-toggle></app-theme-toggle>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+  <div class="p-4 max-w-2xl mx-auto">
+
+    @if (isLoading()) {
+      <div class="flex justify-center items-center h-64">
+        <ion-spinner name="crescent" class="text-blue-600"></ion-spinner>
+      </div>
+    } @else {
+      <app-list-products
+        [productos]="productos()"
+        [total]="totalProductos()"
+        [comprados]="productosComprados()"
+        (cambiarEstado)="onCambiarEstado($event)"
+        (solicitarEliminar)="onSolicitarEliminarProducto($event)"
+        (editar)="abrirModalEditar($event)"
+        (solicitarTraslado)="onSolicitarTraslado($event)">
+      </app-list-products>
+    }
+
+  </div>
+</ion-content>
+
+<!-- Botón de Finalizar Compra (Solo si hay productos) -->
+@if (productos().length > 0) {
+  <div class="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 max-w-2xl mx-auto">
+    <ion-button expand="block" color="success" class="h-14 font-bold text-lg [--border-radius:1rem]" (click)="onFinalizarCompra()">
+      Finalizar Compra
+    </ion-button>
+  </div>
+}
+
+<!-- Modal para agregar/editar producto -->
+<ion-modal [isOpen]="isModalOpen()" (didDismiss)="cerrarModalAgregar()">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+      <app-form-products
+        [productoAEditar]="productoSeleccionado()"
+        (guardar)="onGuardarProducto($event)"
+        (cancelar)="cerrarModalAgregar()">
+      </app-form-products>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal de Confirmación (NUEVO) -->
+<ion-modal [isOpen]="isConfirmModalOpen()" (didDismiss)="isConfirmModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+      <app-confirm-modal
+        titulo="Finalizar Compra"
+        [mensaje]="mensajeConfirmacion()"
+        textoConfirmar="Finalizar"
+        textoCancelar="Cancelar"
+        tipo="danger"
+        (confirmar)="ejecutarFinalizacion()"
+        (cancelar)="isConfirmModalOpen.set(false)">
+      </app-confirm-modal>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal de Confirmación para Eliminar Producto -->
+<ion-modal [isOpen]="isDeleteModalOpen()" (didDismiss)="isDeleteModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+      <app-confirm-modal
+        titulo="Eliminar Producto"
+        [mensaje]="'¿Estás seguro de que quieres eliminar ' + (productoAEliminar()?.name || 'este producto') + '?'"
+        textoConfirmar="Eliminar"
+        textoCancelar="Cancelar"
+        tipo="danger"
+        (confirmar)="ejecutarEliminacion()"
+        (cancelar)="isDeleteModalOpen.set(false)">
+      </app-confirm-modal>
+    </div>
+  </ng-template>
+</ion-modal>
+
+
+
+<!-- Modal de Traslado de Producto (Paso 7) -->
+<ion-modal [isOpen]="isTrasladoModalOpen()" (didDismiss)="isTrasladoModalOpen.set(false)">
+  <ng-template>
+    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700">
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Trasladar Producto</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Selecciona la tienda a la que deseas mover "{{ productoATrasladar()?.name }}".</p>
+
+        <div class="flex flex-col gap-3 max-h-60 overflow-y-auto pr-1">
+          @for (tienda of tiendas(); track tienda.id) {
+            <button
+              type="button"
+              (click)="tiendaDestinoSeleccionada.set(tienda.id)"
+              class="flex items-center justify-between w-full p-4 rounded-xl border transition-all duration-200"
+              [class]="tiendaDestinoSeleccionada() === tienda.id
+                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-400'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'">
+
+              <span class="font-medium text-slate-800 dark:text-slate-100">{{ tienda.store_name }}</span>
+
+              @if (tiendaDestinoSeleccionada() === tienda.id) {
+                <div class="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              }
+            </button>
+          }
+        </div>
+
+        <div class="flex gap-3 mt-8">
+          <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="isTrasladoModalOpen.set(false)">
+            Cancelar
+          </ion-button>
+
+          <ion-button expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="!tiendaDestinoSeleccionada()" (click)="ejecutarTraslado()">
+            Trasladar
+          </ion-button>
+        </div>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>

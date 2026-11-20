@@ -9,23 +9,29 @@ import { addOutline, createOutline, storefrontOutline, trashOutline } from 'ioni
 import { ListMarketComponent } from '../../components/list-market/list-market.component';
 import { AddMarketComponent } from '../../components/add-market/add-market.component';
 import { MarketInterface } from '../../interfaces/market.interface';
+import { ConfirmModalComponent } from '../../../../shared/components/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-market',
   templateUrl: './market.page.html',
   styleUrls: ['./market.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, ThemeToggleComponent, IonButton, IonIcon, IonSpinner, IonModal, AddMarketComponent],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, ThemeToggleComponent, IonButton, IonIcon, IonSpinner, IonModal, AddMarketComponent, ConfirmModalComponent],
 })
 export default class MarketPage implements OnInit{
 
   private marketService = inject(MarketService);
-  private alertController = inject(AlertController);
 
   tiendas = this.marketService.tiendas;
   isLoading = this.marketService.isLoading;
 
   isModalOpen = signal<boolean>(false);
   tiendaSeleccionada = signal<MarketInterface | null>(null);
+
+    // Signals para el modal de eliminación
+  isDeleteModalOpen = signal<boolean>(false);
+  tiendaAEliminar = signal<MarketInterface | null>(null);
+  tituloModalEliminar = signal<string>('Eliminar Tienda');
+  mensajeEliminacion = signal<string>('');
 
   constructor() {
     addIcons({ addOutline, storefrontOutline, createOutline, trashOutline });
@@ -63,22 +69,32 @@ export default class MarketPage implements OnInit{
     if (exito) this.cerrarModalCrear();
   }
 
-  async confirmarEliminar(tienda: MarketInterface) {
-    const alert = await this.alertController.create({
-      header: 'Eliminar Tienda',
-      message: `¿Estás seguro de que quieres eliminar "${tienda.store_name}"?`,
-      buttons: [
-        { text: 'Cancelar', role: 'cancel' },
-        {
-          text: 'Eliminar',
-          role: 'destructive',
-          handler: () => {
-            this.marketService.eliminarTienda(tienda.id);
-          }
-        }
-      ]
-    });
-    await alert.present();
+// --- NUEVA LÓGICA DE ELIMINACIÓN CON VERIFICACIÓN ---
+  async onSolicitarEliminar(tienda: MarketInterface) {
+    // Verificamos si la tienda tiene una lista activa
+    const tieneListaActiva = await this.marketService.verificarListaActiva(tienda.id);
+
+    this.tiendaAEliminar.set(tienda);
+
+    if (tieneListaActiva) {
+      // Mensaje especial si tiene lista activa
+      this.isDeleteModalOpen.set(true);
+      this.tituloModalEliminar.set('¡Atención!');
+      this.mensajeEliminacion.set(`La tienda "${tienda.store_name}" tiene una lista de compras activa. Si la eliminas, perderás todos los productos de esa lista. ¿Estás seguro de que deseas continuar?`);
+    } else {
+      this.isDeleteModalOpen.set(true);
+      this.tituloModalEliminar.set('Eliminar Tienda');
+      this.mensajeEliminacion.set(`¿Estás seguro de que quieres eliminar "${tienda.store_name}"?`);
+    }
+  }
+
+  async ejecutarEliminacion() {
+    const tienda = this.tiendaAEliminar();
+    if (tienda) {
+      await this.marketService.eliminarTienda(tienda.id);
+      this.isDeleteModalOpen.set(false);
+      this.tiendaAEliminar.set(null);
+    }
   }
 
 }

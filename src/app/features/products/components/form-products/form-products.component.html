@@ -1,0 +1,64 @@
+<div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+  <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">
+    {{ productoAEditar() ? 'Editar Producto' : 'Agregar Producto' }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <!-- Campo: Nombre del producto -->
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+        ¿Qué producto necesitas?
+      </label>
+      <div class="bg-slate-100 dark:bg-slate-700 rounded-xl p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-transparent">
+          <ion-input
+            type="text"
+            formControlName="name"
+            placeholder="Ej: Arroz, Leche, Jabón..."
+            class="text-slate-800 dark:text-slate-100 font-medium">
+          </ion-input>
+        </ion-item>
+      </div>
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+        <p class="text-red-500 text-sm mt-2 ml-2">El nombre es obligatorio (mínimo 2 letras).</p>
+      }
+    </div>
+
+    <!-- Campo: Cantidad o peso -->
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+        Cantidad o peso
+      </label>
+      <div class="bg-slate-100 dark:bg-slate-700 rounded-xl p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-transparent">
+          <ion-input
+            type="text"
+            formControlName="quantity"
+            placeholder="Ej: 2 kg, 3 unidades, 1 litro..."
+            class="text-slate-800 dark:text-slate-100 font-medium">
+          </ion-input>
+        </ion-item>
+      </div>
+      @if (form.get('quantity')?.invalid && form.get('quantity')?.touched) {
+        <p class="text-red-500 text-sm mt-2 ml-2">La cantidad es obligatoria.</p>
+      }
+    </div>
+
+    <!-- Botones -->
+    <div class="flex gap-3 mt-8">
+      <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="onCancelar()">
+        Cancelar
+      </ion-button>
+
+      <ion-button type="submit" expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="isLoading">
+        @if (isLoading) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          {{ productoAEditar() ? 'Modificar' : 'Agregar' }}
+        }
+      </ion-button>
+    </div>
+
+  </form>
+</div>

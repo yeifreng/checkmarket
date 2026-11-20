@@ -1,0 +1,45 @@
+<div class="flex flex-col gap-4">
+  @for (lista of listas(); track lista.id) {
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-xl text-blue-600 dark:text-blue-400">
+            <ion-icon name="cart-outline" class="text-2xl"></ion-icon>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">
+              {{ lista.markets?.store_name || 'Tienda desconocida' }}
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              {{ lista.created_at | date:'shortDate' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Botón para eliminar/finalizar la lista -->
+      <div class="flex gap-1">
+        <ion-button fill="clear" size="small" (click)="onCambiarTienda(lista.id)" class="text-orange-500 m-0">
+          <ion-icon slot="icon-only" name="swap-horizontal-outline" class="text-xl"></ion-icon>
+        </ion-button>
+
+        <ion-button fill="clear" size="small" (click)="onFinalizar(lista.id)" class="text-red-500 m-0">
+          <ion-icon slot="icon-only" name="trash-outline" class="text-xl"></ion-icon>
+        </ion-button>
+      </div>
+      </div>
+
+      <!-- Botón para entrar al detalle de la lista -->
+      <ion-button expand="block" class="m-0 font-bold [--border-radius:1rem]" (click)="onVerDetalle(lista.id)">
+        <ion-icon slot="start" name="arrow-forward-outline"></ion-icon>
+        Ver Lista
+      </ion-button>
+
+    </div>
+  } @empty {
+    <div class="text-center text-slate-500 mt-10">
+      <p>No tienes listas de compras activas.</p>
+      <p class="text-sm mt-2">Toca el botón "+" para crear tu primera lista.</p>
+    </div>
+  }
+</div>
