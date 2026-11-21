@@ -1,0 +1,47 @@
+ion-tab-bar {
+  --background: transparent;
+  --border: none;
+  height: 65px;
+}
+
+ion-tab-button {
+  --color: #94a3b8; /* Slate-400 (gris) para las no seleccionadas */
+  --color-selected: #c2410c; /* Naranja oscuro (Tailwind orange-700) */
+  --ripple-color: transparent;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  ion-icon {
+    transition: all 0.3s ease;
+  }
+
+  &.tab-selected {
+    ion-icon {
+      transform: scale(1.15) translateY(-2px);
+      color: #c2410c; /* Forzamos el color naranja en el ícono */
+    }
+    ion-label {
+      font-weight: 800;
+      color: #c2410c; /* Forzamos el color naranja en el texto */
+    }
+  }
+}
+
+/* Ajustes para el modo oscuro */
+:host-context(.dark) {
+  ion-tab-button {
+    --color: #64748b; /* Gris más oscuro para el fondo oscuro */
+    --color-selected: #f97316; /* Naranja más brillante (orange-500) para que resalte en modo oscuro */
+
+    &.tab-selected {
+      ion-icon {
+        color: #f97316;
+      }
+      ion-label {
+        color: #f97316;
+      }
+    }
+  }
+}

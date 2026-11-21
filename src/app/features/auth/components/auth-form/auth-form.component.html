@@ -1,15 +1,55 @@
 <ion-content [fullscreen]="true" scrollY="false" class="bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
   <div class="flex flex-col justify-center min-h-screen max-w-md mx-auto px-6">
 
-    <div class="text-center mb-10">
-      <h1 class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-2 tracking-tight">{{ titulo() }}</h1>
-      <p class="text-slate-500 dark:text-slate-400 text-lg">{{ subtitulo() }}</p>
+    <div class="flex flex-col items-center justify-center text-center mb-10">
+
+      <!-- Ícono del candado -->
+       @if (tipoInput() === 'email') {
+        <div class="bg-blue-600 dark:bg-blue-600 p-4 rounded-2xl mb-4">
+          <ion-icon name="bag-handle-outline" class="text-white dark:text-white text-4xl"></ion-icon>
+        </div>
+       }@else {
+        <div class="bg-blue-600 dark:bg-blue-600 p-4 rounded-2xl mb-4">
+          <ion-icon name="shield-checkmark-outline" class="text-white dark:text-white text-4xl"></ion-icon>
+        </div>
+       }
+
+      <!-- Título -->
+      <h1 class="mb-2">
+
+      </h1>
+        @if (tipoInput() === 'email') {
+          <span class="text-4xl font-extrabold text-blue-600 dark:text-[#e1e2ed] tracking-tight">Checkmarket</span>
+        } @else {
+          <span class="text-4xl font-extrabold text-blue-600 dark:text-[#e1e2ed] tracking-tight">Ingresa tu código</span>
+        }
+
+      <!-- Subtítulo -->
+
+        @if (tipoInput() === 'email') {
+          <p class="text-slate-800 dark:text-[#c3c6d7] text-lg">Tu mercado, sin enredos.</p>
+        } @else {
+          <p class="text-slate-800 dark:text-[#c3c6d7] text-lg">Enviamos un código de 6 dígitos a tu correo electrónico.</p>
+        }
+
     </div>
 
-    <form [formGroup]="form" (ngSubmit)="enviar()" class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="bg-white dark:bg-[#1d1f27] p-8 py-10 rounded-3xl shadow-lg shadow-slate-200/100 dark:shadow-none border border-slate-200 dark:border-[#434655] transition-colors duration-300">
 
-      <div class="bg-slate-100 dark:bg-slate-700 rounded-2xl mb-2 p-2 transition-colors duration-300">
-        <ion-item lines="none" class="bg-transparent">
+      <div class="mb-2 transition-colors duration-300">
+
+        <!-- Etiqueta dinámica -->
+        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 ml-1">
+          {{ tipoInput() === 'email' ? 'Correo electrónico' : 'Código de verificación' }}
+        </label>
+
+        <ion-item lines="none" class="bg-slate-100 dark:bg-[#0c0e16] rounded-lg">
+
+          <!-- Ícono SOLO para el correo -->
+          @if (tipoInput() === 'email') {
+            <ion-icon slot="start" name="mail-outline" class="text-slate-400 dark:text-slate-500 text-xl mr-2"></ion-icon>
+          }
+
           <ion-input
             [type]="tipoInput()"
             [attr.maxlength]="maxLength() ?? null"
@@ -33,11 +73,12 @@
         }
       }
 
-      <ion-button type="submit" expand="block" class="text-base font-bold h-14 mt-4" [disabled]="isLoading()">
+      <ion-button type="submit" expand="block" class="text-sm font-bold h-10 mt-4" [disabled]="isLoading()">
         @if (isLoading()) {
           <ion-spinner name="crescent"></ion-spinner>
         } @else {
           {{ textoBoton() }}
+          <ion-icon slot="end" name="arrow-forward-outline" class="text-lg ml-2"></ion-icon>
         }
       </ion-button>
     </form>

@@ -112,7 +112,7 @@ export default class ProductPage implements OnInit {
   }
 
   volver() {
-    this.router.navigate(['/shopping-list']);
+    this.router.navigate(['/app/shopping-list']);
   }
 
   async onFinalizarCompra() {
@@ -130,7 +130,7 @@ export default class ProductPage implements OnInit {
   async ejecutarFinalizacion() {
     const exito = await this.shoppingService.finalizarLista(this.listId());
     if (exito) {
-      this.router.navigate(['/shopping-list']);
+      this.router.navigate(['/app/shopping-list']);
     }
   }
 

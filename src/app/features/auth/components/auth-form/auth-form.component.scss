@@ -1,6 +1,7 @@
 ion-button {
   --background: #2563eb;
-  --border-radius: 1rem;
+  --border-radius: 0.75rem;
+  --color: #eeefff;
 }
 
 /* Estilo para cuando se usa el input del OTP */
@@ -9,4 +10,20 @@ ion-button {
   text-align: center;
   font-weight: 800;
   font-size: 1.5rem;
+}
+
+/* Forzamos al ion-item a ser transparente en ambos modos */
+ion-item {
+  --background: transparent ;
+  --background-focused: transparent ;
+  --background-hover: transparent ;
+}
+
+
+ion-content {
+  --background: #f8fafc; /* Slate-50 en modo claro */
+}
+
+:host-context(.dark) ion-content {
+  --background: #11131b; /* Slate-900 en modo oscuro */
 }

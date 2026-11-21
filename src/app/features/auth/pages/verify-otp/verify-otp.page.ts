@@ -26,7 +26,7 @@ export default class VerifyOtpPage {
 
     if (exito) {
       // Si el código es correcto, navegamos a la pantalla principal
-      this.router.navigate(['/markets']);
+      this.router.navigate(['/app']);
     }
   }
 

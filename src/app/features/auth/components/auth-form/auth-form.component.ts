@@ -1,12 +1,14 @@
 import { Component, effect, inject, input, OnInit, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonItem, IonInput, IonButton, IonSpinner, IonContent } from '@ionic/angular';
+import { IonItem, IonInput, IonButton, IonSpinner, IonContent, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { bagHandleOutline, mailOutline, arrowForwardOutline, shieldCheckmarkOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-auth-form',
   templateUrl: './auth-form.component.html',
   styleUrls: ['./auth-form.component.scss'],
-  imports: [ReactiveFormsModule, IonItem, IonInput, IonButton, IonSpinner, IonContent],
+  imports: [ReactiveFormsModule, IonItem, IonInput, IonButton, IonSpinner, IonContent, IonIcon],
 })
 export class AuthFormComponent {
 
@@ -31,6 +33,9 @@ export class AuthFormComponent {
   });
 
   constructor() {
+
+    addIcons({ bagHandleOutline, mailOutline, arrowForwardOutline, shieldCheckmarkOutline });
+
     // Efecto que escucha si cambia el tipoInput o maxLength
     effect(() => {
       const control = this.form.get('valor');
