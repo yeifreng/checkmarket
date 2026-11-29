@@ -1,0 +1,16 @@
+ion-toolbar{
+  --min-height: 80px;
+  --background: #ffffff;
+}
+
+:host-context(.dark) ion-toolbar {
+  --background: #11131b; /* Tu color oscuro personalizado */
+}
+
+ion-content {
+  --background: #f8fafc; /* Slate-50 en modo claro */
+}
+
+:host-context(.dark) ion-content {
+  --background: #11131b; /* Slate-900 en modo oscuro */
+}

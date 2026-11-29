@@ -11,11 +11,12 @@ import { AddMarketComponent } from '../../components/add-market/add-market.compo
 import { MarketInterface } from '../../interfaces/market.interface';
 import { ConfirmModalComponent } from '../../../../shared/components/confirm-modal/confirm-modal.component';
 
+
 @Component({
   selector: 'app-market',
   templateUrl: './market.page.html',
   styleUrls: ['./market.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, ThemeToggleComponent, IonButton, IonIcon, IonSpinner, IonModal, AddMarketComponent, ConfirmModalComponent],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, ThemeToggleComponent, IonButton, IonIcon, IonSpinner, IonModal, AddMarketComponent, ConfirmModalComponent, ListMarketComponent],
 })
 export default class MarketPage implements OnInit{
 

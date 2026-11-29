@@ -1,6 +1,6 @@
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
   @for (lista of listas(); track lista.id) {
-    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+    <div class="bg-white dark:bg-[#1d1f27] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300">
 
       <div class="flex justify-between items-center mb-4">
         <div class="flex items-center gap-3">
@@ -30,7 +30,7 @@
       </div>
 
       <!-- Botón para entrar al detalle de la lista -->
-      <ion-button expand="block" class="m-0 font-bold [--border-radius:1rem]" (click)="onVerDetalle(lista.id)">
+      <ion-button expand="block" class="m-0 font-bold [--border-radius:1rem] [--background:#2563eb] [--color:#ffffff]" (click)="onVerDetalle(lista.id)">
         <ion-icon slot="start" name="arrow-forward-outline"></ion-icon>
         Ver Lista
       </ion-button>

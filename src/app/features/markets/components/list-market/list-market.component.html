@@ -1,43 +1,26 @@
-<div class="flex flex-col gap-4">
-  @for (mercado of mercados(); track mercado.id) {
-    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+<div class="flex flex-col gap-2">
+  @for (tienda of tiendas(); track tienda.id) {
+    <div class="bg-white dark:bg-[#1d1f27] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300 flex justify-between items-center">
 
-      <div class="flex justify-between items-start mb-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">{{ mercado.store_name }}</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
-            {{ mercado.created_at | date:'shortDate' }}
-          </p>
-        </div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">
+        {{ tienda.store_name }}
+      </h3>
 
-        <!-- Badge de estado usando class binding moderno -->
-        <div class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold"
-             [class]="mercado.status === 'pending'
-                ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'">
-          <ion-icon [name]="mercado.status === 'pending' ? 'time-outline' : 'checkmark-circle-outline'"></ion-icon>
-          <span>{{ mercado.status === 'pending' ? 'Pendiente' : 'Completado' }}</span>
-        </div>
-      </div>
-
-      <!-- Botones de acción -->
-      <div class="flex gap-2 mt-4">
-        <ion-button expand="block" fill="outline" class="flex-1 m-0 text-sm" (click)="onVerProductos(mercado.id)">
-          <ion-icon slot="start" name="cart-outline"></ion-icon>
-          Ver Productos
+      <div class="flex gap-2">
+        <ion-button fill="clear" size="small" (click)="onEditar(tienda)" class="text-blue-600 dark:text-blue-400 m-0">
+          <ion-icon slot="icon-only" name="create-outline" class="text-2xl"></ion-icon>
         </ion-button>
 
-        @if (mercado.status === 'pending') {
-          <ion-button expand="block" class="flex-1 m-0 text-sm" (click)="onFinalizar(mercado.id)">
-            Finalizar
-          </ion-button>
-        }
+        <ion-button fill="clear" size="small" (click)="onEliminar(tienda)" class="text-red-500 m-0">
+          <ion-icon slot="icon-only" name="trash-outline" class="text-2xl"></ion-icon>
+        </ion-button>
       </div>
 
     </div>
   } @empty {
     <div class="text-center text-slate-500 mt-10">
-      <p>No hay mercados creados todavía.</p>
+      <p>Aún no tienes tiendas guardadas.</p>
+      <p class="text-sm mt-2">Toca el botón "+" para agregar tu primera tienda.</p>
     </div>
   }
 </div>

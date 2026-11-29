@@ -1,7 +1,9 @@
+
+
 ion-tab-bar {
   --background: transparent;
   --border: none;
-  height: 65px;
+  min-height: 80px;
 }
 
 ion-tab-button {

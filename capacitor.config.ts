@@ -1,9 +1,18 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'checkmarket',
-  webDir: 'www'
+  appId: 'com.checkmarket.app',
+  appName: 'Checkmarket',
+  webDir: 'www',
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 2000, // 2 segundos de duración
+      launchAutoHide: true,     // Se oculta automáticamente
+      backgroundColor: "#ffffff",
+      showSpinner: false,
+      androidScaleType: "CENTER_CROP"
+    }
+  }
 };
 
 export default config;

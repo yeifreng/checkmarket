@@ -1,5 +1,5 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar class="bg-white dark:bg-slate-900 transition-colors duration-300">
+  <ion-toolbar class="bg-white dark:bg-slate-900 transition-colors duration-300 border-b border-slate-200 dark:border-[#434655]">
     <ion-title class="text-slate-800 dark:text-slate-100 font-bold text-xl ps-4">Mis Tiendas</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="abrirModalCrear()" class="text-blue-600 dark:text-blue-400">
@@ -18,32 +18,11 @@
         <ion-spinner name="crescent" class="text-blue-600"></ion-spinner>
       </div>
     } @else {
-      <div class="flex flex-col gap-4">
-        @for (tienda of tiendas(); track tienda.id) {
-          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-300 flex justify-between items-center">
-
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">
-              {{ tienda.store_name }}
-            </h3>
-
-            <div class="flex gap-2">
-              <ion-button fill="clear" size="small" (click)="abrirModalEditar(tienda)" class="text-blue-600 dark:text-blue-400 m-0">
-                <ion-icon slot="icon-only" name="create-outline" class="text-2xl"></ion-icon>
-              </ion-button>
-
-              <ion-button fill="clear" size="small" (click)="onSolicitarEliminar(tienda)" class="text-red-500 m-0">
-                <ion-icon slot="icon-only" name="trash-outline" class="text-2xl"></ion-icon>
-              </ion-button>
-            </div>
-
-          </div>
-        } @empty {
-          <div class="text-center text-slate-500 mt-10">
-            <p>Aún no tienes tiendas guardadas.</p>
-            <p class="text-sm mt-2">Toca el botón "+" para agregar tu primera tienda.</p>
-          </div>
-        }
-      </div>
+        <app-list-market
+          [tiendas]="tiendas()"
+          (editar)="abrirModalEditar($event)"
+          (eliminar)="onSolicitarEliminar($event)">
+        </app-list-market>
     }
 
   </div>

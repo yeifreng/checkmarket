@@ -38,13 +38,13 @@
 </ion-content>
 
 <!-- Botón de Finalizar Compra (Solo si hay productos) -->
-@if (productos().length > 0) {
-  <div class="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 max-w-2xl mx-auto">
-    <ion-button expand="block" color="success" class="h-14 font-bold text-lg [--border-radius:1rem]" (click)="onFinalizarCompra()">
-      Finalizar Compra
-    </ion-button>
-  </div>
-}
+  @if (productos().length > 0) {
+    <div class="p-4 pb-8 bg-[#f8fafc] dark:bg-[#11131b]">
+      <ion-button expand="block" color="success" class="h-14 mt-4 font-bold text-lg [--border-radius:1rem]" (click)="onFinalizarCompra()">
+        Finalizar Compra
+      </ion-button>
+    </div>
+  }
 
 <!-- Modal para agregar/editar producto -->
 <ion-modal [isOpen]="isModalOpen()" (didDismiss)="cerrarModalAgregar()">

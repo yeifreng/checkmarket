@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { MarketInterface } from '../../interfaces/market.interface';
 import { addIcons } from 'ionicons';
-import { cartOutline, checkmarkCircleOutline, timeOutline } from 'ionicons/icons';
+import { cartOutline, checkmarkCircleOutline, createOutline, timeOutline, trashOutline } from 'ionicons/icons';
 import { IonIcon, IonButton } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 
@@ -13,23 +13,23 @@ import { CommonModule } from '@angular/common';
 })
 export class ListMarketComponent {
 
- // Recibimos la lista de mercados
-  mercados = input<MarketInterface[]>([]);
+ // Recibimos las tiendas desde el padre
+  tiendas = input<MarketInterface[]>([]);
 
-  // Emitimos eventos al padre
-  finalizar = output<string>();
-  verProductos = output<string>();
+  // Emitimos eventos hacia el padre
+  editar = output<MarketInterface>();
+  eliminar = output<MarketInterface>();
 
   constructor() {
-    addIcons({ checkmarkCircleOutline, timeOutline, cartOutline });
+    addIcons({ createOutline, trashOutline });
   }
 
-  onFinalizar(id: string) {
-    this.finalizar.emit(id);
+  onEditar(tienda: MarketInterface) {
+    this.editar.emit(tienda);
   }
 
-  onVerProductos(id: string) {
-    this.verProductos.emit(id);
+  onEliminar(tienda: MarketInterface) {
+    this.eliminar.emit(tienda);
   }
 
 }
