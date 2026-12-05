@@ -61,3 +61,7 @@ ion-content::part(scroll) {
     height: 0 !important;
   }
 }
+
+ion-tab-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}

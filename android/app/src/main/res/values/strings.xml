@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Checkmarket</string>
+    <string name="title_activity_main">Checkmarket</string>
+    <string name="package_name">com.checkmarket.app</string>
+    <string name="custom_url_scheme">com.checkmarket.app</string>
+</resources>

@@ -10,6 +10,7 @@ import { ListMarketComponent } from '../../components/list-market/list-market.co
 import { AddMarketComponent } from '../../components/add-market/add-market.component';
 import { MarketInterface } from '../../interfaces/market.interface';
 import { ConfirmModalComponent } from '../../../../shared/components/confirm-modal/confirm-modal.component';
+import { ShoppingService } from '../../../shopping/services/shopping.service';
 
 
 @Component({
@@ -21,6 +22,7 @@ import { ConfirmModalComponent } from '../../../../shared/components/confirm-mod
 export default class MarketPage implements OnInit{
 
   private marketService = inject(MarketService);
+  private shoppingService = inject(ShoppingService);
 
   tiendas = this.marketService.tiendas;
   isLoading = this.marketService.isLoading;
@@ -93,6 +95,7 @@ export default class MarketPage implements OnInit{
     const tienda = this.tiendaAEliminar();
     if (tienda) {
       await this.marketService.eliminarTienda(tienda.id);
+      await this.shoppingService.cargarListas();
       this.isDeleteModalOpen.set(false);
       this.tiendaAEliminar.set(null);
     }

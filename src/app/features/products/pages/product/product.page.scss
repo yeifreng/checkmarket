@@ -14,3 +14,9 @@ ion-content {
 :host-context(.dark) ion-content {
   --background: #11131b; /* Slate-900 en modo oscuro */
 }
+
+ion-button[type="submit"] {
+  --background: #2563eb;
+  --border-radius: 0.75rem;
+  --color: #eeefff;
+}

@@ -31,6 +31,7 @@ export default class ShoppingListPage {
 
   isModalOpen = signal<boolean>(false);
   tiendaSeleccionada = signal<string>('');
+  tiendaActualDeLista = signal<string>('');
 
     // Signals para el modal de eliminación de lista
   isDeleteModalOpen = signal<boolean>(false);
@@ -112,6 +113,10 @@ export default class ShoppingListPage {
   // --- LÓGICA PARA CAMBIAR TIENDA ---
   onSolicitarCambiarTienda(listId: string) {
     this.listaACambiarTienda.set(listId);
+    const lista = this.listas().find(l => l.id === listId);
+    if (lista) {
+      this.tiendaActualDeLista.set(lista.market_id);
+    }
     this.nuevaTiendaSeleccionada.set(''); // Limpiamos la selección
     this.isCambiarTiendaModalOpen.set(true);
   }

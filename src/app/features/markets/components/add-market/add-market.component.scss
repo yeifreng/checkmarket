@@ -1,0 +1,11 @@
+ion-item {
+  --background: transparent ;
+  --background-focused: transparent ;
+  --background-hover: transparent ;
+}
+
+ion-button[type="submit"] {
+  --background: #2563eb;
+  --border-radius: 0.75rem;
+  --color: #eeefff;
+}

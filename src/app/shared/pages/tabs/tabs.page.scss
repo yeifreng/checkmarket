@@ -4,6 +4,7 @@ ion-tab-bar {
   --background: transparent;
   --border: none;
   min-height: 80px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 ion-tab-button {

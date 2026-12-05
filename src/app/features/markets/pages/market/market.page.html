@@ -31,7 +31,7 @@
 <!-- Modal para crear o editar tienda -->
 <ion-modal [isOpen]="isModalOpen()" (didDismiss)="cerrarModalCrear()">
   <ng-template>
-    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+    <div class="p-4 bg-slate-50 dark:bg-[#11131b] h-full flex flex-col justify-center">
       <app-add-market
         [tiendaAEditar]="tiendaSeleccionada()"
         (guardar)="onGuardarTienda($event)"
@@ -44,7 +44,7 @@
 <!-- Modal de Confirmación para Eliminar Tienda -->
 <ion-modal [isOpen]="isDeleteModalOpen()" (didDismiss)="isDeleteModalOpen.set(false)">
   <ng-template>
-    <div class="p-4 bg-slate-50 dark:bg-slate-900 h-full flex flex-col justify-center">
+    <div class="p-4 bg-white dark:bg-[#11131b] h-full flex flex-col justify-center">
       <app-confirm-modal
         [titulo]="tituloModalEliminar()"
         [mensaje]="mensajeEliminacion()"

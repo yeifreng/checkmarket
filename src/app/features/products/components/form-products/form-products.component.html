@@ -1,4 +1,4 @@
-<div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+<div class="bg-white dark:bg-[#1d1f27] p-6 rounded-3xl shadow-xl border border-slate-200 dark:border-[#434655] transition-colors duration-300">
   <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">
     {{ productoAEditar() ? 'Editar Producto' : 'Agregar Producto' }}
   </h2>
@@ -6,12 +6,12 @@
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
     <!-- Campo: Nombre del producto -->
-    <div class="mb-4">
-      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+    <div class="my-4">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 px-2">
         ¿Qué producto necesitas?
       </label>
-      <div class="bg-slate-100 dark:bg-slate-700 rounded-xl p-2 transition-colors duration-300">
-        <ion-item lines="none" class="bg-transparent">
+      <div class="p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-slate-100 dark:bg-[#0c0e16] rounded-lg">
           <ion-input
             type="text"
             formControlName="name"
@@ -27,11 +27,11 @@
 
     <!-- Campo: Cantidad o peso -->
     <div class="mb-4">
-      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 px-2">
         Cantidad o peso
       </label>
-      <div class="bg-slate-100 dark:bg-slate-700 rounded-xl p-2 transition-colors duration-300">
-        <ion-item lines="none" class="bg-transparent">
+      <div class="p-2 transition-colors duration-300">
+        <ion-item lines="none" class="bg-slate-100 dark:bg-[#0c0e16] rounded-lg">
           <ion-input
             type="text"
             formControlName="quantity"
@@ -47,11 +47,11 @@
 
     <!-- Botones -->
     <div class="flex gap-3 mt-8">
-      <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:1rem]" (click)="onCancelar()">
+      <ion-button expand="block" fill="outline" class="flex-1 m-0 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600 [--border-radius:0.75rem]" (click)="onCancelar()">
         Cancelar
       </ion-button>
 
-      <ion-button type="submit" expand="block" class="flex-1 m-0 font-bold [--border-radius:1rem]" [disabled]="isLoading">
+      <ion-button type="submit" expand="block" class="flex-1 m-0 font-bold" [disabled]="isLoading">
         @if (isLoading) {
           <ion-spinner name="crescent"></ion-spinner>
         } @else {
